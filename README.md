@@ -6,6 +6,10 @@ The game is built like a console game: the mouse cursor is hidden everywhere, cl
 the camera turns only while you hold a mouse button. This mod makes it play like a PC game.
 
 ## The mouse
+**Off by default since the game's own mouse update (patch 1.1 and later):** the game now handles the mouse in menus
+and gameplay itself, and this mod's mouse on top of it doubled clicks and broke the character creator. Everything in
+this section is for the old game build only - `config/keybinds.ini` `[Mouse] MenuMouse = 1` turns it on.
+
 - **A cursor in every menu**, and **clicking works**: menu buttons, the character creator (its grids, the 1 / 2 tabs),
   "Select Your Cat", the clan choice, the pause menu (and its tabs), the screens' footers ("Back", "Continue" ...).
 - **Hover selects**: the button under the mouse is the selected one - the game's own selection, moved with its own

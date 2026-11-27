@@ -1205,7 +1205,7 @@ function Menus.Init(c)
     -- look with sensitivity sliders): ours on top doubled every click - buttons needed a double click, the tab bar
     -- marked two tabs, hover fought the game's (operator 2026-11-04). Read from the game itself: its default input
     -- has the mouse-camera axes (Player_Mouse_Camera_Right / _Up) only once it handles the mouse. Then our menu mouse
-    -- and mouse look stay off ([Mouse] WhenTheGameHasMouse = Ours keeps them); the rebinding screen and the rest stay.
+    -- and mouse look stay off (see MenuMouse below); the rebinding screen and the rest stay.
     local function gameHasMouse()
         local found = false
         pcall(function()
@@ -1216,11 +1216,19 @@ function Menus.Init(c)
         end)
         return found
     end
-    if gameHasMouse() and (mouse.WhenTheGameHasMouse or "Game") ~= "Ours" then
-        log("mouse: the game handles the mouse itself (its input has Player_Mouse_Camera axes) - WaCa's menu mouse " ..
-            "and mouse look stay off ([Mouse] WhenTheGameHasMouse = Ours turns them on)")
+    -- OPT-IN (2026-11-27): that check MISSED the operator's patched game - our menu mouse ran on top of the game's: the
+    -- wheel stepped the selection, clicks needed a double, colour swatches didn't preview / apply, and Escape -> BackSpace
+    -- (an alias only live while this layer runs) went back twice from the name screen into a black loading screen.
+    -- Every Steam copy has the patch now, so [Mouse] MenuMouse = 0 (default) keeps it off; Auto = the check; 1 = on.
+    local mode = (mouse.MenuMouse or "0"):lower()
+    local detected = gameHasMouse()
+    if mode ~= "1" and (mode ~= "auto" or detected) then
+        log("mouse: WaCa's menu mouse and mouse look are off - the game's own mouse ([Mouse] MenuMouse = %s; the game's " ..
+            "mouse-camera axes %s)", mouse.MenuMouse or "0 (default)", detected and "found" or "NOT found")
         return
     end
+    log("mouse: WaCa's menu mouse is on ([Mouse] MenuMouse = %s; the game's mouse-camera axes %s)",
+        mouse.MenuMouse, detected and "found" or "not found")
     -- no menu cursor handling: nothing tells gameplay from menus, so mouse look is simply on
     if not enabled then Menus.MouseLook(true) return end
     -- Decided on the next tick, never inside the event: a screen is built inside the game's own input handling (the
