@@ -87,6 +87,6 @@ the licence and credit, and say what you changed.
 - UE4SS (RE-UE4SS team), MinHook (Tsuda Kageyu), CaptainJackalope (UE4SS for Warrior Cats on Nexus).
 
 ## Changelog
-- 1.1.0 - Space confirms in menus; with the game's own mouse controls (its patch 1.1) WaCa's mouse look stays out of
+- 1.1.0 - (Space confirming in menus is off again: on the game's patch 1.1+ it locked the character creator); with the game's own mouse controls (its patch 1.1) WaCa's mouse look stays out of
   the way; the map's hover names are readable and follow the gamepad pointer too.
 - 1.0.0 - first release as its own mod (from the all-in-one WaCa ModKit 0.7).
